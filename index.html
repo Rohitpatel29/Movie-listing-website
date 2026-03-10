@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='40' fill='%23ffd700'/><path d='M30 40 L70 50 L30 60 Z' fill='%231a0d0d'/></svg>">
+    <title>RohitFlix - Movie Listing & Rating Platform</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Roboto:wght@300;400;500;700&display=swap">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-logo">
+                <i class="fas fa-film" style="color: var(--accent-primary);"></i>
+                <span>RohitFlix</span>
+            </div>
+            
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#movies" class="nav-link">Movies</a></li>
+                <li><a href="#trending" class="nav-link">Trending</a></li>
+                <li><a href="#" class="nav-link">Top Rated</a></li>
+                <li><a href="#" class="nav-link">Genres</a></li>
+            </ul>
+
+            <div class="navbar-search">
+                <input type="text" id="searchInput" class="search-input" placeholder="Search movies..." list="movieList">
+                <datalist id="movieList">
+                    <!-- Options will be populated by JS -->
+                </datalist>
+                <i class="fas fa-search search-icon" title="Search Movies"></i>
+            </div>
+
+            <div class="navbar-right">
+                <button class="theme-toggle" title="Toggle Dark/Light Mode">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <div class="profile-icon">
+                    <i class="fas fa-user-circle"></i>
+                </div>
+            </div>
+
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-background" id="heroBackground"></div>
+        <div class="hero-overlay"></div>
+        
+        <div class="hero-content">
+            <h1 class="hero-title" id="heroTitle">Inception</h1>
+            <div class="hero-meta">
+                <span class="genre-badge">Sci-Fi / Thriller</span>
+                <span class="rating-badge">
+                    <i class="fas fa-star"></i> 9.3/10
+                </span>
+                <span class="year-badge">2010</span>
+            </div>
+            
+            <p class="hero-description" id="heroDescription">
+                A skilled thief who steals corporate secrets through the use of dream-sharing technology is given the inverse task of planting an idea into the mind of a C.E.O.
+            </p>
+
+            <div class="hero-buttons">
+                <button class="btn btn-primary" id="trailerBtn">
+                    <i class="fas fa-play"></i> Watch Trailer
+                </button>
+                <button class="btn btn-secondary" id="rateBtn">
+                    <i class="fas fa-star"></i> Rate Movie
+                </button>
+            </div>
+        </div>
+
+        <div class="scroll-indicator">
+            <span>Scroll to explore</span>
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- Filters Section -->
+    <section class="filters-section">
+        <div class="filters-container">
+            <div class="filter-group">
+                <label for="genreFilter">Genre</label>
+                <select id="genreFilter" class="filter-select">
+                    <option value="">All Genres</option>
+                    <option value="Action">Action</option>
+                    <option value="Drama">Drama</option>
+                    <option value="Sci-Fi">Sci-Fi</option>
+                    <option value="Comedy">Comedy</option>
+                    <option value="Horror">Horror</option>
+                    <option value="Romance">Romance</option>
+                    <option value="Thriller">Thriller</option>
+                    <option value="Bollywood">Bollywood</option>
+                    <option value="Tollywood">Tollywood</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label for="ratingFilter">Rating</label>
+                <select id="ratingFilter" class="filter-select">
+                    <option value="">All Ratings</option>
+                    <option value="9">9+ Stars</option>
+                    <option value="8">8+ Stars</option>
+                    <option value="7">7+ Stars</option>
+                    <option value="6">6+ Stars</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label for="yearFilter">Release Year</label>
+                <select id="yearFilter" class="filter-select">
+                    <option value="">All Years</option>
+                    <option value="2024">2024</option>
+                    <option value="2023">2023</option>
+                    <option value="2022">2022</option>
+                    <option value="2021">2021</option>
+                    <option value="2020">2020</option>
+                </select>
+            </div>
+
+            <button id="clearFilters" class="btn btn-outline">Clear Filters</button>
+        </div>
+    </section>
+
+    <!-- Movies Grid Section -->
+    <section class="movies-section" id="movies">
+        <div class="section-header">
+            <h2 class="section-title">Featured Movies</h2>
+            <p class="section-subtitle">Explore our handpicked collection of premium content</p>
+        </div>
+
+        <div class="movies-grid" id="moviesGrid">
+            <!-- Movies will be dynamically inserted here -->
+        </div>
+
+        <div class="loading-spinner" id="loadingSpinner">
+            <div class="spinner"></div>
+        </div>
+    </section>
+
+    <!-- Trending Section -->
+    <section class="trending-section" id="trending">
+        <div class="section-header">
+            <h2 class="section-title">Trending Now</h2>
+            <p class="section-subtitle">What's hot right now in cinema</p>
+        </div>
+
+        <div class="trending-container">
+            <button class="slider-arrow left" id="prevTrending">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            
+            <div class="trending-slider" id="trendingSlider">
+                <!-- Trending movies will be inserted here -->
+            </div>
+
+            <button class="slider-arrow right" id="nextTrending">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter-section">
+        <div class="newsletter-content">
+            <h2>Stay Updated</h2>
+            <p>Get the latest movie releases, ratings, and exclusive content</p>
+            
+            <form class="newsletter-form" id="newsletterForm">
+                <input type="email" placeholder="Enter your email" required>
+                <button type="submit" class="btn btn-primary">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Coming Soon Section -->
+    <section class="coming-soon-section">
+        <div class="section-header">
+            <h2 class="section-title">Coming Soon</h2>
+            <p class="section-subtitle">Exciting releases to watch for</p>
+        </div>
+        <div class="coming-soon-grid">
+            <div class="coming-soon-card">
+                <div class="coming-soon-placeholder">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>2024</span>
+                </div>
+                <h3>Dune: Part Two</h3>
+                <p>Sci-Fi Epic</p>
+            </div>
+            <div class="coming-soon-card">
+                <div class="coming-soon-placeholder">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>2024</span>
+                </div>
+                <h3>Avatar 3</h3>
+                <p>Adventure</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>About RohitFlix</h3>
+                <p>Your ultimate destination for movie reviews, ratings, and entertainment recommendations.</p>
+            </div>
+
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">Feedback</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Follow Us</h3>
+                <div class="social-links">
+                    <a href="#" class="social-icon" title="Facebook">
+                        <i class="fab fa-facebook"></i>
+                    </a>
+                    <a href="#" class="social-icon" title="Twitter">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="#" class="social-icon" title="Instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="#" class="social-icon" title="YouTube">
+                        <i class="fab fa-youtube"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2024 RohitFlix. All rights reserved. Made with <i class="fas fa-heart"></i> by Rohit</p>
+        </div>
+    </footer>
+
+    <!-- Movie Details Modal -->
+    <div class="modal" id="movieModal">
+        <div class="modal-content">
+            <button class="modal-close" id="closeModal">
+                <i class="fas fa-times"></i>
+            </button>
+
+            <div class="modal-header">
+                <img id="modalPoster" src="" alt="Movie Poster" class="modal-poster">
+                
+                <div class="modal-info">
+                    <h2 id="modalTitle"></h2>
+                    
+                    <div class="modal-meta">
+                        <span id="modalGenre"></span>
+                        <span id="modalYear"></span>
+                        <span id="modalDuration"></span>
+                    </div>
+
+                    <div class="modal-rating-section">
+                        <p class="rating-label">Community Rating:</p>
+                        <div class="stars-display" id="starsDisplay"></div>
+                        <p id="ratingText" class="rating-text"></p>
+                    </div>
+
+                    <div class="your-rating-section">
+                        <p class="rating-label">Your Rating:</p>
+                        <div class="stars-input" id="starsInput"></div>
+                    </div>
+
+                    <p id="modalDescription" class="modal-description"></p>
+
+                    <div class="modal-cast">
+                        <p class="cast-label">Cast:</p>
+                        <p id="modalCast"></p>
+                    </div>
+
+                    <button class="btn btn-primary modal-watch-btn">
+                        <i class="fas fa-play"></i> Watch Now
+                    </button>
+                </div>
+            </div>
+
+            <div class="modal-trailer">
+                <div id="trailerContainer"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Trailer Modal -->
+    <div class="modal" id="trailerModal">
+        <div class="trailer-modal-content">
+            <button class="modal-close" id="closeTrailer">
+                <i class="fas fa-times"></i>
+            </button>
+            <div id="trailerPlayer" class="trailer-player"></div>
+        </div>
+    </div>
+
+    <!-- Rating Modal -->
+    <div class="modal" id="ratingModal">
+        <div class="rating-modal-content">
+            <button class="modal-close" id="closeRating">
+                <i class="fas fa-times"></i>
+            </button>
+
+            <div class="rating-modal-body">
+                <h2>Rate This Movie</h2>
+                <p id="ratingMovieTitle"></p>
+
+                <div class="large-stars-input" id="largeStarsInput"></div>
+
+                <p id="ratingFeedback" class="rating-feedback"></p>
+
+                <div class="rating-message" id="ratingMessage"></div>
+
+                <button class="btn btn-primary" id="submitRating">Submit Rating</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Review Prompt Modal -->
+    <div class="modal" id="reviewModal">
+        <div class="modal-content review-modal-content">
+            <div class="review-prompt">
+                <i class="fas fa-star" style="color: var(--accent-primary); font-size: 2rem;"></i>
+                <h3>Leave a Review</h3>
+                <p>Share your thoughts about this movie!</p>
+                <textarea id="reviewText" placeholder="Write your review here..." rows="4"></textarea>
+                <button class="btn btn-primary" id="submitReviewBtn">Submit Review</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
